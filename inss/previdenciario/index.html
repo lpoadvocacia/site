@@ -62,12 +62,22 @@ footer{background:#0e3150;color:#d8e4ee;padding:28px max(5vw,16px);font-size:15p
 footer a{color:#fbe2b4}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}footer p{margin:0;max-width:46em}
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:9;background:#1f9d55;color:#fff;border-radius:999px;padding:14px 20px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cookie{position:fixed;left:16px;right:16px;bottom:84px;z-index:10;max-width:640px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:15px;line-height:1.5}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;flex:1 1 20em}
+.cookie .acts{display:flex;gap:8px}
+.cookie button{min-height:44px;padding:8px 16px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.cookie button[data-c="aceito"]{background:var(--coral);border-color:var(--coral);color:#fff}
 </style>
-<!-- Google tag (gtag.js) - Google Ads -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-10938650768"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied'});
+  try { if (localStorage.getItem('lpo_cookies') === 'aceito') { gtag('consent', 'update', {'ad_storage': 'granted', 'ad_user_data': 'granted', 'ad_personalization': 'granted', 'analytics_storage': 'granted'}); } } catch (e) {}
+</script>
+<!-- Google tag (gtag.js) - Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-10938650768"></script>
+<script>
   gtag('js', new Date());
   gtag('config', 'AW-10938650768');
   // Conversao: clique no WhatsApp ou no telefone do site
@@ -156,9 +166,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 </div></section>
 
 <footer><div class="wrap">
-  <p>Leonardo Pinto de Oliveira – Sociedade Individual de Advocacia · OAB/SP 351.921 · Rua Jacob Emerick, nº 1.196, loja 1, Centro, São Vicente/SP · <a href="/">Página inicial</a></p>
+  <p>Leonardo Pinto de Oliveira – Sociedade Individual de Advocacia · OAB/SP 351.921 · Rua Jacob Emerick, nº 1.196, loja 1, Centro, São Vicente/SP · <a href="/">Página inicial</a> · <a href="/privacidade/">Política de privacidade</a></p>
   <p>Conteúdo de caráter informativo, conforme o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021. Não substitui a orientação individual sobre cada caso.</p>
 </div></footer>
 <a class="wa-float" href="https://wa.me/5513996261667?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20um%20benef%C3%ADcio%20do%20INSS." aria-label="Conversar pelo WhatsApp">WhatsApp</a>
+<div class="cookie" id="cookie-aviso" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies do Google apenas para medir o resultado dos nossos anúncios. Você pode aceitar ou recusar. Saiba mais na <a href="/privacidade/">Política de Privacidade</a>.</p>
+  <div class="acts"><button type="button" data-c="recusado">Recusar</button><button type="button" data-c="aceito">Aceitar</button></div>
+</div>
+<script>
+(function () {
+  var b = document.getElementById('cookie-aviso'); var v = null;
+  try { v = localStorage.getItem('lpo_cookies'); } catch (e) {}
+  if (!v) b.hidden = false;
+  b.addEventListener('click', function (e) {
+    var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (!c) return;
+    try { localStorage.setItem('lpo_cookies', c); } catch (e) {}
+    gtag('consent', 'update', c === 'aceito'
+      ? {'ad_storage': 'granted', 'ad_user_data': 'granted', 'ad_personalization': 'granted', 'analytics_storage': 'granted'}
+      : {'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied', 'analytics_storage': 'denied'});
+    b.hidden = true;
+  });
+})();
+</script>
 </body>
 </html>
