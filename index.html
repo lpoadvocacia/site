@@ -74,6 +74,20 @@ footer{background:#0e3150;color:#d8e4ee;padding:28px max(5vw,16px);font-size:15p
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}footer p{margin:0;max-width:46em}
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:9;background:#1f9d55;color:#fff;border-radius:999px;padding:14px 20px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 </style>
+<!-- Google tag (gtag.js) - Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-10938650768"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-10938650768');
+  // Conversao: clique no WhatsApp ou no telefone do site
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href^="tel:"]');
+    if (!a) return;
+    gtag('event', 'conversion', {'send_to': 'AW-10938650768/XIFnCOmwptAdEJCh-t8o', 'value': 1.0, 'currency': 'BRL'});
+  });
+</script>
 </head>
 <body>
 <nav aria-label="Navegação principal"><div class="wrap">
