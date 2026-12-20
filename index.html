@@ -96,7 +96,9 @@ footer a{color:#fbe2b4}
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href^="tel:"]');
     if (!a) return;
-    gtag('event', 'conversion', {'send_to': 'AW-10938650768/XIFnCOmwptAdEJCh-t8o', 'value': 1.0, 'currency': 'BRL'});
+    // WhatsApp conta em "Clique no WhatsApp (site)"; telefone conta em "Clique para ligar (site)"
+    var wa = (a.getAttribute('href') || '').indexOf('wa.me') !== -1;
+    gtag('event', 'conversion', {'send_to': wa ? 'AW-10938650768/U8qxCOuarNAdEJCh-t8o' : 'AW-10938650768/_8a1CO6arNAdEJCh-t8o', 'value': 1.0, 'currency': 'BRL'});
   });
 </script>
 </head>
